@@ -6,3 +6,5 @@ result/
 .pre-commit-config.yaml
 .tmp-earthly-out
 logs/
+generated/
+.env

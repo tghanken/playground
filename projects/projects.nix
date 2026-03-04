@@ -1,6 +1,7 @@
 {inputs, ...}: {
   imports = [
     ./rust/fullstack-rustapp-template/workspace.nix
+    ./python/invoice-generator/workspace.nix
   ];
 
   perSystem = {
@@ -30,6 +31,7 @@
           bacon
           watchexec
           git-lfs
+          sqlite
 
           # Build Tools
           earthly
