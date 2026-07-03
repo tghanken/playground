@@ -1,11 +1,16 @@
 {...}: {
   perSystem = {pkgs, ...}: let
+    python-env = pkgs.python3.withPackages (p: [
+      p.fpdf2
+      p.dateutil
+    ]);
+
     invoice-generator = pkgs.writeShellApplication {
       name = "invoice-generator";
-      runtimeInputs = [pkgs.uv];
+      runtimeInputs = [python-env];
       text = ''
         export PYTHONPATH=${./.}
-        uv run ${./invoice.py} "$@"
+        python3 ${./invoice.py} "$@"
       '';
     };
   in {
